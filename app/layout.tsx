@@ -65,7 +65,7 @@ const jsonLd = {
       "@id": `${site.url}/#person`,
       name: site.name,
       url: site.url,
-      image: `${site.url}/images/portrait.png`,
+      image: `${site.url}/images/portrait.jpg`,
       jobTitle: "Web Developer and SEO Specialist",
       description: site.description,
       email: `mailto:${site.email}`,

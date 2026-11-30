@@ -48,7 +48,7 @@ export default function Hero() {
           <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand/30 via-sky/10 to-transparent blur-2xl" aria-hidden />
           <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-full border-4 border-sky/30 bg-white shadow-glow">
             <Image
-              src="/images/portrait.png"
+              src="/images/portrait.jpg"
               alt="Nazmul Hoque, web developer and SEO specialist"
               fill
               priority
