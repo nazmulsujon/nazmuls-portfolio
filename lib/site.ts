@@ -5,6 +5,8 @@ export const site = {
     "I build fast Next.js and WordPress websites that rank on Google and show up in AI answers. SEO, AEO, GEO, Google Ads and Meta Ads for local businesses and growing brands.",
   url: "https://nazmuls-portfolio.vercel.app",
   email: "webnazmul2001@gmail.com",
+  whatsappDisplay: "+880 1776-097768",
+  whatsappUrl: "https://wa.me/8801776097768?text=" + encodeURIComponent("Hi Nazmul, I found your portfolio and I'd like to talk about a project."),
   location: "Dhaka, Bangladesh",
   linkedin: "https://www.linkedin.com/in/nazmul-sujon/",
   github: "https://github.com/nazmulsujon",

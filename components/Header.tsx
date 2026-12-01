@@ -35,7 +35,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <a href="#contact" className="btn-primary h-10 px-5">
+          <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-10 px-5">
             Hire me
           </a>
         </div>
@@ -64,7 +64,7 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2">
+          <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-primary mt-2">
             Hire me
           </a>
         </nav>

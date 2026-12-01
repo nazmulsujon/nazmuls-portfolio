@@ -20,7 +20,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="btn-primary">
+            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Start a project <ArrowRight size={16} />
             </a>
             <a href="#case-study" className="btn-ghost">

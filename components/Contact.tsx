@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 
 export default function Contact() {
@@ -17,6 +17,12 @@ export default function Contact() {
               <Mail size={18} className="text-sky" aria-hidden />
               <a className="hover:text-white" href={`mailto:${site.email}`}>
                 {site.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <MessageCircle size={18} className="text-sky" aria-hidden />
+              <a className="hover:text-white" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp {site.whatsappDisplay}
               </a>
             </li>
             <li className="flex items-center gap-3">
