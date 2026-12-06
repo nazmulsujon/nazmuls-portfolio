@@ -5,26 +5,25 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-ink font-sans text-body antialiased;
-    background-image:
-      radial-gradient(60rem 30rem at 85% -10%, rgba(66, 133, 244, 0.18), transparent 60%),
-      radial-gradient(40rem 24rem at 0% 10%, rgba(56, 189, 248, 0.1), transparent 60%);
-    background-repeat: no-repeat;
+    @apply bg-paper font-sans text-ink/80 antialiased;
+    background-image: radial-gradient(rgba(13, 13, 15, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display text-white;
+    @apply font-display text-ink;
   }
   ::selection {
-    background: rgba(56, 189, 248, 0.35);
+    background: #d6ff3d;
+    color: #0d0d0f;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-sky;
+    @apply outline outline-2 outline-offset-2 outline-brand;
   }
 }
 
@@ -33,40 +32,48 @@
     @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
   .eyebrow {
-    @apply mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-sky;
+    @apply mb-4 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-2.5 w-2.5 bg-brand;
   }
   .section-title {
-    @apply text-3xl font-bold leading-tight md:text-4xl;
+    @apply text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl;
   }
   .section-lead {
-    @apply mt-4 max-w-2xl text-base text-muted md:text-lg;
+    @apply mt-5 max-w-2xl text-base text-soft md:text-lg;
   }
   .btn {
     @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all duration-200;
   }
   .btn-primary {
-    @apply btn bg-sky text-ink hover:bg-white hover:shadow-glow;
+    @apply btn border-2 border-ink bg-ink text-paper hover:-translate-y-0.5 hover:bg-lime hover:text-ink hover:shadow-pop;
   }
   .btn-ghost {
-    @apply btn border border-line bg-white/5 text-white hover:border-sky/60 hover:bg-white/10;
+    @apply btn border-2 border-ink bg-transparent text-ink hover:-translate-y-0.5 hover:bg-white hover:shadow-pop;
+  }
+  .btn-wa {
+    @apply btn border-2 border-ink bg-wa text-ink hover:-translate-y-0.5 hover:shadow-pop;
   }
   .card {
-    @apply rounded-2xl border border-line bg-card/70 p-6 backdrop-blur transition-colors duration-200;
-  }
-  .card-hover {
-    @apply hover:border-sky/40 hover:bg-card;
+    @apply rounded-3xl border-2 border-ink bg-white p-6;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-white/5 px-3 py-1 text-xs font-medium text-body;
+    @apply inline-flex items-center rounded-full border border-ink/25 bg-white px-3 py-1 text-xs font-medium text-ink;
+  }
+  .mark {
+    background: linear-gradient(transparent 58%, #d6ff3d 58%, #d6ff3d 92%, transparent 92%);
+    @apply px-1;
   }
   .input {
-    @apply h-12 w-full rounded-xl border border-line bg-surface px-4 text-sm text-white placeholder:text-muted/70 focus:border-sky focus:outline-none;
+    @apply h-12 w-full rounded-xl border-2 border-ink bg-white px-4 text-sm text-ink placeholder:text-soft/70 focus:border-brand focus:outline-none;
   }
   .textarea {
-    @apply min-h-[150px] w-full resize-y rounded-xl border border-line bg-surface p-4 text-sm text-white placeholder:text-muted/70 focus:border-sky focus:outline-none;
+    @apply min-h-[150px] w-full resize-y rounded-xl border-2 border-ink bg-white p-4 text-sm text-ink placeholder:text-soft/70 focus:border-brand focus:outline-none;
   }
 }
 

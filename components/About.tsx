@@ -2,12 +2,14 @@ import { experience, site } from "@/lib/site";
 
 export default function About() {
   return (
-    <section id="about" className="section border-t border-line bg-surface/50">
-      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr]">
+    <section id="about" className="section border-t-2 border-ink bg-white">
+      <div className="container-x grid gap-14 lg:grid-cols-2">
         <div>
           <span className="eyebrow">About</span>
-          <h2 className="section-title">Developer first, with SEO in every line</h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-body">
+          <h2 className="section-title">
+            Developer first, with <span className="mark">SEO in every line</span>
+          </h2>
+          <div className="mt-8 space-y-5 text-base leading-relaxed md:text-lg">
             <p>
               I&apos;m Nazmul, a web developer and SEO specialist based in {site.location}. I started in front-end and full-stack development, then moved deeper into search
               because a website that nobody finds does not help the business that paid for it.
@@ -21,16 +23,25 @@ export default function About() {
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold">Experience</h3>
-          <ol className="mt-5 space-y-5 border-l border-line pl-6">
+          <h3 className="font-mono text-sm font-medium uppercase tracking-[0.18em] text-ink">Experience</h3>
+          <ol className="mt-6 space-y-4">
             {experience.map((e) => (
-              <li key={e.org} className="relative">
-                <span className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-sky" aria-hidden />
-                <p className="text-sm text-muted">{e.period}</p>
-                <p className="text-base font-semibold text-white">
-                  {e.role}, {e.org}
+              <li key={e.org} className="rounded-2xl border-2 border-ink bg-paper p-5 transition-all hover:-translate-y-0.5 hover:shadow-pop">
+                <p className="font-mono text-xs text-soft">{e.period}</p>
+                <p className="mt-1 font-display text-xl font-extrabold text-ink">
+                  {e.role}, <span className="text-brand">{e.org}</span>
                 </p>
-                <p className="mt-1 text-sm text-muted">{e.text}</p>
+                <p className="mt-2 text-sm text-soft">{e.text}</p>
+                {"points" in e && e.points && (
+                  <ul className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm text-ink">
+                    {e.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>

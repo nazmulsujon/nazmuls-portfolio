@@ -191,6 +191,19 @@ export const steps = [
 
 export const experience = [
   {
+    role: "AI-Powered Web Developer | SEO & Google Ads Specialist",
+    org: "Freelance",
+    period: "Feb 2025 - Present",
+    text: "Self-employed, remote. I help businesses build a stronger online presence through modern web development, SEO and Google Ads. I use AI-powered workflows to improve development efficiency while focusing on website performance, search visibility and lead generation.",
+    points: [
+      "Web development: fast, responsive and SEO-friendly websites with Next.js, React and WordPress.",
+      "SEO and local SEO: technical SEO, on-page optimization, local search, keyword research and Generative Engine Optimization (GEO).",
+      "Google Ads: search campaign setup, call-focused campaigns, city-based targeting, account audits and wasted-spend analysis.",
+      "Google Ads advertiser verification: help with verification, including Organization account cases in Saudi Arabia.",
+      "Conversion tracking: call, click-to-call and WhatsApp tracking to measure leads and campaign performance.",
+    ],
+  },
+  {
     role: "Frontend Developer",
     org: "Kalbela",
     period: "Sep 2024 - Sep 2025",

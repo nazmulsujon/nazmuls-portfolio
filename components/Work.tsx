@@ -1,63 +1,105 @@
 import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import { projects, site } from "@/lib/site";
+import StackEffect from "./StackEffect";
+
+function host(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 export default function Work() {
   return (
     <section id="work" className="section">
       <div className="container-x">
         <span className="eyebrow">Selected work</span>
-        <h2 className="section-title">Websites and web apps I have built</h2>
+        <h2 className="section-title max-w-3xl">
+          Websites and web apps <span className="mark">I have built</span>
+        </h2>
         <p className="section-lead">Live projects you can open and try. More on GitHub.</p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <StackEffect />
+        <ol className="mt-14 flex flex-col gap-6">
           {projects.map((p, index) => {
-            const top = index < 2;
             const hasCaseStudy = "featured" in p && p.featured;
             return (
-              <article key={p.name} className={`card card-hover group overflow-hidden p-0 ${top ? "lg:col-span-3" : "lg:col-span-2"}`}>
-                <div className={`relative overflow-hidden bg-surface ${top ? "aspect-[11/5]" : "aspect-[16/10]"}`}>
-                  <Image
-                    src={p.image}
-                    alt={`${p.name} website screenshot`}
-                    fill
-                    sizes={top ? "(min-width: 1024px) 50vw, (min-width: 768px) 45vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 100vw"}
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sky">{p.kind}</p>
-                  <h3 className="mt-1 text-xl font-semibold">{p.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
-                    {p.tech.map((t) => (
-                      <li key={t} className="chip">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-ghost h-10 px-4">
-                      Live site <ArrowUpRight size={14} />
-                    </a>
-                    {hasCaseStudy && (
-                      <a href="#case-study" className="btn-ghost h-10 px-4">
-                        Read the case study
+              <li key={p.name} data-stack className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
+                <article className="group grid gap-6 rounded-[2rem] border-2 border-ink bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop md:p-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
+                  <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink font-mono text-xs font-medium text-lime">{index + 1}</span>
+                      <p className="truncate font-mono text-xs text-soft">
+                        {host(p.live)} <span aria-hidden>&rsaquo;</span> {p.kind}
+                      </p>
+                      {hasCaseStudy && <span className="rounded-full bg-lime px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">Case study</span>}
+                    </div>
+
+                    <h3 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline decoration-brand decoration-[3px] underline-offset-[6px] hover:text-brand">
+                        {p.name}
                       </a>
-                    )}
-                    {p.code && (
-                      <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn-ghost h-10 px-4">
-                        <Github size={14} /> Code
+                    </h3>
+                    <p className="mt-4 text-sm leading-relaxed text-soft md:text-base">{p.text}</p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+                      {p.tech.map((t) => (
+                        <li key={t} className="chip">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5">
+                        Live site <ArrowUpRight size={14} />
                       </a>
-                    )}
+                      {hasCaseStudy && (
+                        <a href="#case-study" className="btn-ghost h-11 px-5">
+                          Read the case study
+                        </a>
+                      )}
+                      {p.code && (
+                        <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn-ghost h-11 px-5">
+                          <Github size={14} /> Code
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
+
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                    aria-hidden
+                    className={`relative block overflow-hidden rounded-2xl border-2 border-ink bg-sand ${index % 2 === 1 ? "lg:order-1" : ""}`}
+                  >
+                    <div className="flex items-center gap-1.5 border-b-2 border-ink bg-paper px-3 py-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+                      <span className="ml-2 truncate rounded-full bg-white px-3 py-0.5 font-mono text-[10px] text-soft">{host(p.live)}</span>
+                    </div>
+                    <div className="relative aspect-[16/10]">
+                      <Image
+                        src={p.image}
+                        alt={`${p.name} website screenshot`}
+                        fill
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </a>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
 
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
             <Github size={16} /> More on GitHub
           </a>

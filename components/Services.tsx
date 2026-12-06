@@ -1,31 +1,53 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/site";
+
+const tones = ["bg-lime", "bg-white", "bg-brand text-white", "bg-sand", "bg-white", "bg-lime"];
 
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container-x">
-        <span className="eyebrow">What I do</span>
-        <h2 className="section-title">Build it right, then get it found</h2>
-        <p className="section-lead">
-          One person for the website and the search growth, so design, code and SEO work together instead of being fixed separately later.
-        </p>
+        <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+          <div>
+            <span className="eyebrow">What I do</span>
+            <h2 className="section-title">
+              Build it right, then <span className="mark">get it found</span>
+            </h2>
+          </div>
+          <p className="text-base text-soft md:text-lg">
+            One person for the website and the search growth, so design, code and SEO work together instead of being fixed separately later.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.title} className="card card-hover flex flex-col">
-              <h3 className="text-xl font-semibold">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
-              <ul className="mt-5 space-y-2 text-sm">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-start gap-2">
-                    <Check size={16} className="mt-0.5 shrink-0 text-mint" aria-hidden />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => {
+            const dark = tones[i % tones.length].includes("text-white");
+            return (
+              <article
+                key={s.title}
+                className={`group flex flex-col rounded-3xl border-2 border-ink p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop ${tones[i % tones.length]} ${
+                  i === 0 ? "lg:col-span-2" : ""
+                }`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-sm font-medium">{String(i + 1).padStart(2, "0")}</span>
+                  <ArrowUpRight size={20} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden />
+                </div>
+                <h3 className={`mt-10 text-3xl font-extrabold leading-tight ${dark ? "text-white" : "text-ink"}`}>{s.title}</h3>
+                <p className={`mt-3 text-sm leading-relaxed md:text-base ${dark ? "text-white/85" : "text-ink/75"}`}>{s.text}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {s.points.map((p) => (
+                    <li
+                      key={p}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium ${dark ? "border-white/40 text-white" : "border-ink/30 bg-white/60 text-ink"}`}
+                    >
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

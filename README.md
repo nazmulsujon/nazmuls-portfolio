@@ -13,11 +13,11 @@ Live site: [nazmuls-portfolio.vercel.app](https://nazmuls-portfolio.vercel.app)
 ## Run locally
 
 ```bash
-yarn install
-yarn dev        # http://localhost:3000
-yarn lint       # type-check
-yarn build      # production build
-yarn start      # serve the production build
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm lint       # type-check
+pnpm build      # production build
+pnpm start      # serve the production build
 ```
 
 ## Where things live
