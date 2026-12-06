@@ -199,7 +199,7 @@ export const experience = [
       "Web development: fast, responsive and SEO-friendly websites with Next.js, React and WordPress.",
       "SEO and local SEO: technical SEO, on-page optimization, local search, keyword research and Generative Engine Optimization (GEO).",
       "Google Ads: search campaign setup, call-focused campaigns, city-based targeting, account audits and wasted-spend analysis.",
-      "Google Ads advertiser verification: help with verification, including Organization account cases in Saudi Arabia.",
+      "Google Ads advertiser verification: help with verification, including Organization account cases.",
       "Conversion tracking: call, click-to-call and WhatsApp tracking to measure leads and campaign performance.",
     ],
   },
