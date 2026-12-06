@@ -108,6 +108,15 @@ export const projects = [
     featured: true,
   },
   {
+    name: "Al-Dukhi Cleaning",
+    kind: "Arabic cleaning and pest control website",
+    text: "A cleaning and pest control company in Dammam and the Eastern Province. I rebuilt the site in Next.js with 12 service pages, 4 city pages, Arabic keyword URLs, LocalBusiness and FAQ schema, and a WhatsApp-first booking flow. Redesign, SEO and Google Ads are in progress.",
+    image: "/projects/aldukhi-cleaning.png",
+    tech: ["Next.js", "Tailwind CSS", "Arabic RTL", "Local SEO", "LocalBusiness schema", "Google Ads", "WhatsApp CTA"],
+    live: "https://www.aldukhicleaner.com/",
+    code: "",
+  },
+  {
     name: "Horizon Travels",
     kind: "Travel agency website",
     text: "A travel agency website with tour packages, destinations, travel services (air tickets, hotels, visa, Umrah and Hajj), client testimonials, an FAQ, and WhatsApp and free-quote calls to action.",
