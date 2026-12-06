@@ -2,52 +2,74 @@
 
 import { useEffect } from "react";
 
+type LenisLike = { on: (event: "scroll", cb: () => void) => () => void };
+
 /**
  * Stacking cards: every `[data-stack]` item pins near the top while the next one
- * slides over it, and the pinned one shrinks slightly (desktop only).
+ * slides over it. The covered card shrinks slightly and dims (desktop only).
+ * Items that share a `data-stack` value form one stack.
+ *
+ * The update runs synchronously inside Lenis' scroll callback, so the transform
+ * lands in the same frame as the scroll position (no one-frame lag, no jitter).
  */
 export default function StackEffect() {
   useEffect(() => {
     const all = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
     if (!all.length) return;
-    // items sharing the same data-stack value form one stack
+
     const groups = new Map<string, HTMLElement[]>();
-    all.forEach((el) => groups.set(el.dataset.stack ?? "", [...(groups.get(el.dataset.stack ?? "") ?? []), el]));
+    all.forEach((el) => {
+      const key = el.dataset.stack ?? "";
+      groups.set(key, [...(groups.get(key) ?? []), el]);
+    });
 
     const desktop = window.matchMedia("(min-width: 1024px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
+
+    const reset = (el: HTMLElement) => {
+      el.style.transform = "";
+      el.style.removeProperty("--p");
+    };
 
     const update = () => {
-      frame = 0;
       groups.forEach((items) => {
         items.forEach((el, i) => {
           const next = items[i + 1];
           if (!desktop.matches || reduce.matches || !next) {
-            el.style.transform = "";
+            reset(el);
             return;
           }
           const top = parseFloat(getComputedStyle(el).top) || 0;
           const gap = parseFloat(getComputedStyle(el.parentElement as HTMLElement).rowGap) || 24;
           const travel = el.offsetHeight + gap;
-          const p = Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - top) / travel));
-          el.style.transform = p > 0 ? `scale(${(1 - 0.06 * p).toFixed(4)})` : "";
+          const raw = 1 - (next.getBoundingClientRect().top - top) / travel;
+          const p = Math.max(0, Math.min(1, raw));
+          // ease-out so the shrink settles gently
+          const eased = 1 - (1 - p) * (1 - p);
+          el.style.transform = p > 0 ? `scale(${(1 - 0.05 * eased).toFixed(4)})` : "";
+          el.style.setProperty("--p", eased.toFixed(3));
         });
       });
     };
 
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    let offLenis: (() => void) | undefined;
+    const attach = () => {
+      const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
+      if (lenis && !offLenis) offLenis = lenis.on("scroll", update);
     };
-
+    attach();
+    window.addEventListener("lenis-ready", attach);
+    // native scroll covers touch devices, keyboard scrolling and reduced-motion
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-      all.forEach((el) => (el.style.transform = ""));
+      window.removeEventListener("lenis-ready", attach);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      offLenis?.();
+      all.forEach(reset);
     };
   }, []);
 

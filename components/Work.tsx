@@ -25,7 +25,8 @@ export default function Work() {
             const hasCaseStudy = "featured" in p && p.featured;
             return (
               <li key={p.name} data-stack="work" className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
-                <article className="group grid grid-cols-1 gap-6 rounded-[1.5rem] sm:rounded-[2rem] border-2 border-ink bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop md:p-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
+                <article className="group relative grid grid-cols-1 gap-6 rounded-[1.5rem] border-2 border-ink bg-white p-5 transition-shadow duration-200 hover:shadow-pop sm:rounded-[2rem] md:p-7 lg:min-h-[32rem] xl:min-h-[30rem] lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
+                  <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] bg-ink opacity-[calc(var(--p,0)*0.14)]" />
                   <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink font-mono text-xs font-medium text-lime">{index + 1}</span>

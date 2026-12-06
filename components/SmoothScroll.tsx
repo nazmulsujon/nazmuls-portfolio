@@ -14,6 +14,9 @@ export default function SmoothScroll() {
       anchors: { offset: -96 },
     });
 
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    window.dispatchEvent(new Event("lenis-ready"));
+
     let id = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       id = requestAnimationFrame(raf);
@@ -21,6 +24,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(id);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);
