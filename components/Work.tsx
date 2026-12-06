@@ -25,17 +25,17 @@ export default function Work() {
             const hasCaseStudy = "featured" in p && p.featured;
             return (
               <li key={p.name} data-stack="work" className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
-                <article className="group grid gap-6 rounded-[2rem] border-2 border-ink bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop md:p-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
-                  <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <article className="group grid grid-cols-1 gap-6 rounded-[1.5rem] sm:rounded-[2rem] border-2 border-ink bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop md:p-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
+                  <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink font-mono text-xs font-medium text-lime">{index + 1}</span>
-                      <p className="truncate font-mono text-xs text-soft">
+                      <p className="min-w-0 max-w-full truncate font-mono text-xs text-soft">
                         {host(p.live)} <span aria-hidden>&rsaquo;</span> {p.kind}
                       </p>
                       {hasCaseStudy && <span className="rounded-full bg-lime px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">Case study</span>}
                     </div>
 
-                    <h3 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">
+                    <h3 className="mt-4 break-words text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
                       <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline decoration-brand decoration-[3px] underline-offset-[6px] hover:text-brand">
                         {p.name}
                       </a>
@@ -50,7 +50,7 @@ export default function Work() {
                       ))}
                     </ul>
 
-                    <div className="mt-6 flex flex-wrap gap-3">
+                    <div className="mt-6 flex flex-wrap gap-3 [&>a]:flex-1 [&>a]:whitespace-nowrap sm:[&>a]:flex-none">
                       <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5">
                         Live site <ArrowUpRight size={14} />
                       </a>
@@ -73,7 +73,7 @@ export default function Work() {
                     rel="noopener noreferrer"
                     tabIndex={-1}
                     aria-hidden
-                    className={`relative block overflow-hidden rounded-2xl border-2 border-ink bg-sand ${index % 2 === 1 ? "lg:order-1" : ""}`}
+                    className={`relative block min-w-0 overflow-hidden rounded-2xl border-2 border-ink bg-sand ${index % 2 === 1 ? "lg:order-1" : ""}`}
                   >
                     <div className="flex items-center gap-1.5 border-b-2 border-ink bg-paper px-3 py-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />

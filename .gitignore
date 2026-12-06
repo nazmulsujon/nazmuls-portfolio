@@ -27,3 +27,6 @@ yarn-error.log*
 /out/
 next-env.d.ts
 *.tsbuildinfo
+
+# verification build output
+/.next-audit
