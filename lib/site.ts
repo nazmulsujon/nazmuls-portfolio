@@ -204,22 +204,28 @@ export const experience = [
     ],
   },
   {
-    role: "Frontend Developer",
+    role: "Web Developer",
     org: "Kalbela",
-    period: "Sep 2024 - Sep 2025",
-    text: "Website creation and maintenance, plus work on Kalbela Jobs.",
+    period: "May 2024 - Jun 2025",
+    text: "Full-time, on-site in Dhaka. Built and maintained company websites, covering both new website creation and ongoing maintenance. Also worked on Kalbela Jobs alongside the main website work.",
   },
   {
     role: "Frontend Engineer (Intern)",
     org: "Expatal",
     period: "Dec 2023 - Apr 2024",
-    text: "Remote. TypeScript and Next.js.",
+    text: "Remote internship. TypeScript and Next.js.",
   },
   {
     role: "MERN Stack Developer (Intern)",
     org: "Bright Future",
     period: "May 2023 - Oct 2023",
-    text: "Built user interfaces and integrated back-end services and databases.",
+    text: "Remote internship at a software company offering web development, mobile app development and UI/UX design.",
+    points: [
+      "Wrote well-designed, testable and efficient code using best practices.",
+      "Created website layouts and user interfaces using standard practice.",
+      "Integrated data from various back-end services and databases.",
+      "Gathered and refined specifications and requirements based on technical needs.",
+    ],
   },
 ];
 

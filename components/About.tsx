@@ -24,9 +24,14 @@ export default function About() {
 
         <div>
           <h3 className="font-mono text-sm font-medium uppercase tracking-[0.18em] text-ink">Experience</h3>
-          <ol className="mt-6 space-y-4">
-            {experience.map((e) => (
-              <li key={e.org} className="rounded-2xl border-2 border-ink bg-paper p-5 transition-all hover:-translate-y-0.5 hover:shadow-pop">
+          <ol className="mt-6 flex flex-col gap-4">
+            {experience.map((e, i) => (
+              <li
+                key={e.org}
+                data-stack="experience"
+                className="origin-top rounded-2xl border-2 border-ink bg-paper p-5 will-change-transform lg:sticky"
+                style={{ top: `calc(7rem + ${i * 14}px)` }}
+              >
                 <p className="font-mono text-xs text-soft">{e.period}</p>
                 <p className="mt-1 font-display text-xl font-extrabold text-ink">
                   {e.role}, <span className="text-brand">{e.org}</span>

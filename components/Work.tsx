@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import { projects, site } from "@/lib/site";
-import StackEffect from "./StackEffect";
 
 function host(url: string) {
   try {
@@ -21,12 +20,11 @@ export default function Work() {
         </h2>
         <p className="section-lead">Live projects you can open and try. More on GitHub.</p>
 
-        <StackEffect />
         <ol className="mt-14 flex flex-col gap-6">
           {projects.map((p, index) => {
             const hasCaseStudy = "featured" in p && p.featured;
             return (
-              <li key={p.name} data-stack className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
+              <li key={p.name} data-stack="work" className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
                 <article className="group grid gap-6 rounded-[2rem] border-2 border-ink bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop md:p-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
                   <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                     <div className="flex flex-wrap items-center gap-3">

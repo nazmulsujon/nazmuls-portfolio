@@ -8,8 +8,11 @@ import { useEffect } from "react";
  */
 export default function StackEffect() {
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
-    if (!items.length) return;
+    const all = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
+    if (!all.length) return;
+    // items sharing the same data-stack value form one stack
+    const groups = new Map<string, HTMLElement[]>();
+    all.forEach((el) => groups.set(el.dataset.stack ?? "", [...(groups.get(el.dataset.stack ?? "") ?? []), el]));
 
     const desktop = window.matchMedia("(min-width: 1024px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,16 +20,19 @@ export default function StackEffect() {
 
     const update = () => {
       frame = 0;
-      items.forEach((el, i) => {
-        const next = items[i + 1];
-        if (!desktop.matches || reduce.matches || !next) {
-          el.style.transform = "";
-          return;
-        }
-        const top = parseFloat(getComputedStyle(el).top) || 0;
-        const travel = el.offsetHeight + 24;
-        const p = Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - top) / travel));
-        el.style.transform = p > 0 ? `scale(${(1 - 0.06 * p).toFixed(4)})` : "";
+      groups.forEach((items) => {
+        items.forEach((el, i) => {
+          const next = items[i + 1];
+          if (!desktop.matches || reduce.matches || !next) {
+            el.style.transform = "";
+            return;
+          }
+          const top = parseFloat(getComputedStyle(el).top) || 0;
+          const gap = parseFloat(getComputedStyle(el.parentElement as HTMLElement).rowGap) || 24;
+          const travel = el.offsetHeight + gap;
+          const p = Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - top) / travel));
+          el.style.transform = p > 0 ? `scale(${(1 - 0.06 * p).toFixed(4)})` : "";
+        });
       });
     };
 
@@ -41,7 +47,7 @@ export default function StackEffect() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
-      items.forEach((el) => (el.style.transform = ""));
+      all.forEach((el) => (el.style.transform = ""));
     };
   }, []);
 
