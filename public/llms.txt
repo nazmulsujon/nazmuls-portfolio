@@ -18,5 +18,5 @@
 - Portfolio: https://nazmuls-portfolio.vercel.app
 - LinkedIn: https://www.linkedin.com/in/nazmul-sujon/
 - GitHub: https://github.com/nazmulsujon
-- Selected work: dammamusedfurniture.com (Arabic local SEO), Horizon Travels travel agency site (https://horizon-travelss.vercel.app), StayEase hotel booking site (https://stayease-project.vercel.app), Outeq e-commerce.
+- Selected work: Ground SEO MCP, open-source SEO tools for AI agents (https://github.com/nazmulsujon/ground-seo-mcp), i-inspector used iPhone and MacBook checker (https://i-inspector.vercel.app), dammamusedfurniture.com (Arabic local SEO), Horizon Travels travel agency site (https://horizon-travelss.vercel.app), StayEase hotel booking site (https://stayease-project.vercel.app), Outeq e-commerce.
 - Contact: webnazmul2001@gmail.com

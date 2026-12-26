@@ -16,13 +16,13 @@ export default function Work() {
       <div className="container-x">
         <span className="eyebrow">Selected work</span>
         <h2 className="section-title max-w-3xl">
-          Websites and web apps <span className="mark">I have built</span>
+          Websites, web apps and tools <span className="mark">I have built</span>
         </h2>
         <p className="section-lead">Live projects you can open and try. More on GitHub.</p>
 
         <ol className="mt-14 flex flex-col gap-6">
           {projects.map((p, index) => {
-            const hasCaseStudy = "featured" in p && p.featured;
+            const hasCaseStudy = p.featured;
             return (
               <li key={p.name} data-stack="work" className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
                 <article className="group relative grid grid-cols-1 gap-6 rounded-[1.5rem] border-2 border-ink bg-white p-5 transition-shadow duration-200 hover:shadow-pop sm:rounded-[2rem] md:p-7 lg:min-h-[32rem] xl:min-h-[30rem] lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
@@ -42,6 +42,11 @@ export default function Work() {
                       </a>
                     </h3>
                     <p className="mt-4 text-sm leading-relaxed text-soft md:text-base">{p.text}</p>
+                    {p.useCase && (
+                      <p className="mt-3 text-sm leading-relaxed text-soft md:text-base">
+                        <strong className="font-semibold text-ink">Use case:</strong> {p.useCase}
+                      </p>
+                    )}
 
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
                       {p.tech.map((t) => (
@@ -53,7 +58,7 @@ export default function Work() {
 
                     <div className="mt-6 flex flex-wrap gap-3 [&>a]:flex-1 [&>a]:whitespace-nowrap sm:[&>a]:flex-none">
                       <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5">
-                        Live site <ArrowUpRight size={14} />
+                        {p.liveLabel ?? "Live site"} <ArrowUpRight size={14} />
                       </a>
                       {hasCaseStudy && (
                         <a href="#case-study" className="btn-ghost h-11 px-5">
@@ -85,7 +90,7 @@ export default function Work() {
                     <div className="relative aspect-[16/10]">
                       <Image
                         src={p.image}
-                        alt={`${p.name} website screenshot`}
+                        alt={`${p.name} preview`}
                         fill
                         sizes="(min-width: 1024px) 45vw, 100vw"
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"

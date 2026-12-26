@@ -87,15 +87,40 @@ export const caseStudy = {
   note: "Screenshots are from Google Search Console. Comparison period: Feb-May 2026 vs the same period in 2025.",
 };
 
-export const projects = [
+type Project = {
+  name: string;
+  kind: string;
+  text: string;
+  useCase?: string;
+  image: string;
+  tech: string[];
+  live: string;
+  liveLabel?: string;
+  code: string;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
   {
-    name: "StayEase",
-    kind: "Hotel booking website",
-    text: "A boutique hotel website with room search by dates and guests, a rooms listing with filters, and user accounts.",
-    image: "/projects/stayease.png",
-    tech: ["Next.js", "Responsive UI"],
-    live: "https://stayease-project.vercel.app/",
+    name: "Ground SEO MCP",
+    kind: "Open-source SEO tools for AI agents",
+    text: "An open-source MCP server with 10 tools and 12 agent skills. It connects to Claude, Cursor and other MCP clients, audits a page or a whole site, and links each finding to the Google documentation behind it.",
+    useCase: "Site owners and developers can ask an AI agent what is wrong with a site, see the source for each finding, and have the code fixed and checked again.",
+    image: "/projects/ground-seo-mcp.png",
+    tech: ["TypeScript", "Node.js", "MCP", "Agent skills", "Technical SEO", "Schema markup"],
+    live: "https://github.com/nazmulsujon/ground-seo-mcp",
+    liveLabel: "View on GitHub",
     code: "",
+  },
+  {
+    name: "i-inspector",
+    kind: "Used iPhone and MacBook checker",
+    text: "A free web app in Bangla and English with 23 checks for a used iPhone or MacBook, from locks and battery to screen and sound. It ends with a clear answer: buy, negotiate or walk away. On a Mac, one command sends the hardware details to the phone by QR code.",
+    useCase: "Someone meeting a seller can check the device on the spot, before paying.",
+    image: "/projects/i-inspector.png",
+    tech: ["JavaScript", "HTML and CSS", "Bash", "QR code", "Bangla and English", "Mobile-first"],
+    live: "https://i-inspector.vercel.app/",
+    code: "https://github.com/nazmulsujon/macbook-inspector",
   },
   {
     name: "Dammam Used Furniture",
@@ -117,15 +142,6 @@ export const projects = [
     code: "",
   },
   {
-    name: "Horizon Travels",
-    kind: "Travel agency website",
-    text: "A travel agency website with tour packages, destinations, travel services (air tickets, hotels, visa, Umrah and Hajj), client testimonials, an FAQ, and WhatsApp and free-quote calls to action.",
-    image: "/projects/horizon-travels.png",
-    tech: ["Next.js", "Responsive UI"],
-    live: "https://horizon-travelss.vercel.app/",
-    code: "",
-  },
-  {
     name: "Outeq",
     kind: "E-commerce platform",
     text: "A full-stack, responsive e-commerce website with separate dashboards for admin and buyer.",
@@ -135,31 +151,22 @@ export const projects = [
     code: "",
   },
   {
-    name: "Your Meals",
-    kind: "Food service and reviews",
-    text: "A full-stack food service website where users can request a service and leave reviews.",
-    image: "/projects/your-meals.png",
-    tech: ["React", "Tailwind CSS", "DaisyUI", "Node.js", "Express", "MongoDB", "Firebase"],
-    live: "https://your-meals-2d0c3.firebaseapp.com/",
-    code: "https://github.com/nazmul68/your-meals-client",
+    name: "StayEase",
+    kind: "Hotel booking website",
+    text: "A boutique hotel website with room search by dates and guests, a rooms listing with filters, and user accounts.",
+    image: "/projects/stayease.png",
+    tech: ["Next.js", "Responsive UI"],
+    live: "https://stayease-project.vercel.app/",
+    code: "",
   },
   {
-    name: "Hero Coders",
-    kind: "Learning platform",
-    text: "An online learning application with courses and premium course access.",
-    image: "/projects/hero-coders.png",
-    tech: ["React", "React Bootstrap", "Firebase"],
-    live: "https://hero-coders-auth.firebaseapp.com/",
-    code: "https://github.com/nazmul68/hero-coders-client",
-  },
-  {
-    name: "Quiz Station",
-    kind: "Programming quiz practice",
-    text: "A quiz practice app where users practice programming topics and get results instantly.",
-    image: "/projects/quiz-station.png",
-    tech: ["React", "React Bootstrap", "SweetAlert2"],
-    live: "https://quiz-station09.netlify.app/",
-    code: "https://github.com/nazmulsujon/quiz-station",
+    name: "Horizon Travels",
+    kind: "Travel agency website",
+    text: "A travel agency website with tour packages, destinations, travel services (air tickets, hotels, visa, Umrah and Hajj), client testimonials, an FAQ, and WhatsApp and free-quote calls to action.",
+    image: "/projects/horizon-travels.png",
+    tech: ["Next.js", "Responsive UI"],
+    live: "https://horizon-travelss.vercel.app/",
+    code: "",
   },
 ];
 
