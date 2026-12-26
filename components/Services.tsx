@@ -1,13 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/site";
 
+// which option the contact form should preselect, in the order of `services`
+const asks = ["New website (Next.js)", "WordPress website", "Website and SEO", "SEO, AEO and GEO", "SEO, AEO and GEO", "Google and Meta Ads"];
 const tones = ["bg-lime", "bg-white", "bg-brand text-white", "bg-sand", "bg-white", "bg-lime"];
 
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container-x">
-        <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <div data-reveal className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <div>
             <span className="eyebrow">What I do</span>
             <h2 className="section-title">
@@ -25,17 +27,19 @@ export default function Services() {
             return (
               <article
                 key={s.title}
-                className={`group flex flex-col rounded-3xl border-2 border-ink p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-pop ${tones[i % tones.length]} ${
-                  i === 0 ? "lg:col-span-2" : ""
+                data-reveal
+                style={{ ["--d" as string]: `${(i % 3) * 0.07}s` }}
+                className={`service group relative flex flex-col rounded-3xl border-2 border-ink p-6 sm:p-7 ${tones[i % tones.length]} ${
+                  i === 0 ? "lg:col-span-2" : i === services.length - 1 ? "lg:col-span-3" : ""
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-sm font-medium">{String(i + 1).padStart(2, "0")}</span>
                   <ArrowUpRight size={20} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden />
                 </div>
-                <h3 className={`mt-10 text-3xl font-extrabold leading-tight ${dark ? "text-white" : "text-ink"}`}>{s.title}</h3>
+                <h3 className={`mt-8 text-3xl font-extrabold leading-tight ${dark ? "text-white" : "text-ink"}`}>{s.title}</h3>
                 <p className={`mt-3 text-sm leading-relaxed md:text-base ${dark ? "text-white/85" : "text-ink/75"}`}>{s.text}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <ul className="mb-7 mt-6 flex flex-wrap gap-2">
                   {s.points.map((p) => (
                     <li
                       key={p}
@@ -45,6 +49,13 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href="#contact"
+                  data-service={asks[i]}
+                  className={`mt-auto inline-flex items-center gap-2 text-sm font-semibold underline decoration-2 underline-offset-4 after:absolute after:inset-0 after:rounded-[inherit] ${dark ? "text-white" : "text-ink"}`}
+                >
+                  Ask about {s.title === "SEO" || s.title === "AEO" || s.title === "GEO" ? s.title : s.title.replace(/ (websites|development)$/, "")}
+                </a>
               </article>
             );
           })}

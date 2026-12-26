@@ -7,7 +7,7 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <span className="eyebrow">About</span>
-            <h2 className="section-title">
+            <h2 data-reveal className="section-title">
               Developer first, with <span className="mark">SEO in every line</span>
             </h2>
           </div>
@@ -30,8 +30,8 @@ export default function About() {
             <li
               key={e.org}
               data-stack="experience"
-              className="relative origin-top rounded-2xl border-2 border-ink bg-paper p-5 will-change-transform md:p-7 lg:sticky lg:grid lg:min-h-[25rem] xl:min-h-[22rem] lg:grid-cols-[0.6fr_1.4fr] lg:items-center lg:gap-10"
-              style={{ top: `calc(7rem + ${i * 14}px)` }}
+              className="stack-card relative origin-top rounded-2xl border-2 border-ink bg-paper p-5 md:p-7 lg:grid lg:min-h-[25rem] xl:min-h-[22rem] lg:grid-cols-[0.6fr_1.4fr] lg:items-center lg:gap-10"
+              style={{ ["--i" as string]: i }}
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] bg-ink opacity-[calc(var(--p,0)*0.14)]" />
               <div>

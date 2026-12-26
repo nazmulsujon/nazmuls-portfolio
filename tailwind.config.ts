@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // hover styles only where a real pointer exists, so they do not stick after a tap
+  future: { hoverOnlyWhenSupported: true },
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -21,6 +23,7 @@ const config: Config = {
       },
       boxShadow: {
         pop: "6px 6px 0 0 #0D0D0F",
+        "pop-sm": "3px 3px 0 0 #0D0D0F",
         soft: "0 24px 60px -24px rgba(13,13,15,0.35)",
       },
       keyframes: {

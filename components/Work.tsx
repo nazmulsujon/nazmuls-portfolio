@@ -15,7 +15,7 @@ export default function Work() {
     <section id="work" className="section">
       <div className="container-x">
         <span className="eyebrow">Selected work</span>
-        <h2 className="section-title max-w-3xl">
+        <h2 data-reveal className="section-title max-w-3xl">
           Websites, web apps and tools <span className="mark">I have built</span>
         </h2>
         <p className="section-lead">Live projects you can open and try. More on GitHub.</p>
@@ -24,7 +24,7 @@ export default function Work() {
           {projects.map((p, index) => {
             const hasCaseStudy = p.featured;
             return (
-              <li key={p.name} data-stack="work" className="origin-top will-change-transform lg:sticky" style={{ top: `calc(7rem + ${index * 14}px)` }}>
+              <li key={p.name} data-stack="work" className="stack-card origin-top" style={{ ["--i" as string]: index }}>
                 <article className="group relative grid grid-cols-1 gap-6 rounded-[1.5rem] border-2 border-ink bg-white p-5 transition-shadow duration-200 hover:shadow-pop sm:rounded-[2rem] md:p-7 lg:min-h-[32rem] xl:min-h-[30rem] lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10">
                   <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] bg-ink opacity-[calc(var(--p,0)*0.14)]" />
                   <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
@@ -33,11 +33,11 @@ export default function Work() {
                       <p className="min-w-0 max-w-full truncate font-mono text-xs text-soft">
                         {host(p.live)} <span aria-hidden>&rsaquo;</span> {p.kind}
                       </p>
-                      {hasCaseStudy && <span className="rounded-full bg-lime px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">Case study</span>}
+                      {hasCaseStudy && <span className="rounded-full bg-lime px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-ink">Case study</span>}
                     </div>
 
                     <h3 className="mt-4 break-words text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline decoration-brand decoration-[3px] underline-offset-[6px] hover:text-brand">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="-my-2 inline-block py-2 underline decoration-brand decoration-[3px] underline-offset-[6px] hover:text-brand">
                         {p.name}
                       </a>
                     </h3>

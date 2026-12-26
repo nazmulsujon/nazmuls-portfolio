@@ -80,9 +80,11 @@ export const caseStudy = {
     { value: "7.21K", label: "organic clicks in 12 months" },
     { value: "415K", label: "impressions in 12 months" },
     { value: "9.8", label: "average position" },
-    { value: "232 → 1.64K", label: "clicks, same 3 months a year apart" },
-    { value: "8.98K → 105K", label: "impressions, same 3 months a year apart" },
     { value: "100%", label: "organic. No paid ads" },
+  ],
+  growth: [
+    { label: "Clicks", before: "232", after: "1.64K", from: 232, to: 1640 },
+    { label: "Impressions", before: "8.98K", after: "105K", from: 8980, to: 105000 },
   ],
   note: "Screenshots are from Google Search Console. Comparison period: Feb-May 2026 vs the same period in 2025.",
 };

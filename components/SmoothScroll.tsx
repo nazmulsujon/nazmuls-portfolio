@@ -9,9 +9,9 @@ export default function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.075,
-      wheelMultiplier: 0.9,
-      anchors: { offset: -96 },
+      lerp: 0.1,
+      wheelMultiplier: 1,
+      anchors: true, // the offset comes from scroll-padding-top in globals.css
     });
 
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;

@@ -11,6 +11,7 @@ import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Motion from "@/components/Motion";
 import StackEffect from "@/components/StackEffect";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -33,6 +34,7 @@ export default function Home() {
       <Footer />
       <WhatsAppButton />
       <StackEffect />
+      <Motion />
       <SmoothScroll />
     </>
   );

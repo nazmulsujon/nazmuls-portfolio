@@ -7,37 +7,37 @@ export default function Contact() {
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <span className="eyebrow !text-lime before:!bg-lime">Contact</span>
-          <h2 className="section-title !text-paper">
+          <h2 data-reveal className="section-title !text-paper">
             Let&apos;s talk about <span className="text-lime">your project</span>
           </h2>
           <p className="mt-6 max-w-lg text-base text-paper/75 md:text-lg">
             Tell me about your business and what you want to achieve. I reply by email with a few questions, then a scope and a quote.
           </p>
 
-          <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-wa mt-8 !border-paper">
+          <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-wa mt-8 !border-paper max-sm:w-full max-sm:px-4">
             <MessageCircle size={18} /> WhatsApp {site.whatsappDisplay}
           </a>
 
-          <ul className="mt-10 space-y-4 text-sm">
-            <li className="flex items-center gap-3">
+          <ul className="mt-8 text-sm">
+            <li className="flex min-h-11 items-center gap-3">
               <Mail size={18} className="text-lime" aria-hidden />
-              <a className="hover:text-lime" href={`mailto:${site.email}`}>
+              <a className="inline-flex min-h-11 items-center break-all hover:text-lime" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex min-h-11 items-center gap-3">
               <Linkedin size={18} className="text-lime" aria-hidden />
-              <a className="hover:text-lime" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              <a className="inline-flex min-h-11 items-center break-all hover:text-lime" href={site.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex min-h-11 items-center gap-3">
               <Github size={18} className="text-lime" aria-hidden />
-              <a className="hover:text-lime" href={site.github} target="_blank" rel="noopener noreferrer">
+              <a className="inline-flex min-h-11 items-center break-all hover:text-lime" href={site.github} target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex min-h-11 items-center gap-3">
               <MapPin size={18} className="text-lime" aria-hidden />
               <span>{site.location}. Working with clients worldwide.</span>
             </li>
